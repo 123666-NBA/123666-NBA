@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大美中国 - 风景宣传平台</title>
+    <style>
+        :root {
+            --primary: #1a6b4b;
+            --primary-dark: #145a3e;
+            --gold: #c8963e;
+            --gold-light: #e0b868;
+            --bg-cream: #fdf8f0;
+            --text-dark: #2c2416;
+            --text-light: #5c5344;
+            --white: #fff;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.18);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .top-bar {
+            background: #1a1a1a;
+            color: #ccc;
+            font-size: 0.85rem;
+            padding: 6px 0;
+            z-index: 1001;
+            position: relative;
+        }
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .top-bar .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .top-bar .hotline {
+            color: #e0b868;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .top-bar .btn-top-consult {
+            background: var(--gold);
+            color: #1a1a1a;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 0.85rem;
+        }
+        .top-bar .btn-top-consult:hover {
+            background: #e0b868;
+            transform: translateY(-1px);
+        }
+        .main-header {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 2px solid #f0ebe0;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            gap: 12px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary-dark);
+            font-weight: 800;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #1a6b4b, #2e9e6b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.3rem;
+        }
+        /* 搜索框 */
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 360px;
+            min-width: 180px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 16px;
+            border: 2px solid #e0d8c8;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            background: #fdfcf9;
+            transition: var(--transition);
+            outline: none;
+            font-family: inherit;
+        }
+        .search-box input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(200, 150, 62, 0.1);
+            background: #fff;
+        }
+        .search-box .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: #999;
+            background: none;
+            border: none;
+        }
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            border: 1px solid #e8e0d0;
+            margin-top: 4px;
+        }
+        .search-results.active {
+            display: block;
+        }
+        .search-results .result-item {
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 1px solid #f0ebe0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        .search-results .result-item:hover {
+            background: #f5faf7;
+            color: var(--primary);
+        }
+        .search-results .result-item .result-type {
+            font-size: 0.7rem;
+            background: #f0f7f3;
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+        .search-results .no-result {
+            padding: 16px;
+            text-align: center;
+            color: #999;
+            font-size: 0.85rem;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 4px;
+            align-items: center;
+            height: 100%;
+            flex-shrink: 0;
+        }
+        .nav-links>li {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+        .nav-links>li>a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            white-space: nowrap;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .nav-links>li>a:hover,
+        .nav-links>li>a.active {
+            color: var(--primary);
+            background: #f0f7f3;
+        }
+        .nav-links>li>a .arrow {
+            font-size: 0.6rem;
+            transition: var(--transition);
+        }
+        .nav-links>li:hover>a .arrow {
+            transform: rotate(180deg);
+        }
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: all 0.35s ease;
+            z-index: 999;
+            width: 880px;
+            max-width: 95vw;
+            padding: 20px 16px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            border: 1px solid #e8e0d0;
+        }
+        .nav-links>li:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+        .mega-menu .region-group h4 {
+            color: var(--primary);
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #e8e0d0;
+            font-weight: 700;
+        }
+        .mega-menu .region-group ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        .mega-menu .region-group ul li a {
+            display: block;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.78rem;
+            padding: 4px 6px;
+            border-radius: 4px;
+            transition: var(--transition);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .mega-menu .region-group ul li a:hover {
+            background: #f5faf7;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1002;
+            padding: 8px;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            width: 26px;
+            height: 3px;
+            background: var(--text-dark);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 75vh;
+            min-height: 500px;
+            max-height: 700px;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)),
+                url('https://picsum.photos/id/1015/1920/900') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, var(--bg-cream), transparent);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            padding: 0 20px;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+        .hero-content h1 .gold {
+            color: #f0d078;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 28px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 13px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            letter-spacing: 1px;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: #1a1a1a;
+            box-shadow: 0 6px 24px rgba(200, 150, 62, 0.4);
+        }
+        .btn-primary:hover {
+            background: #e0b868;
+            transform: translateY(-3px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            color: #fff;
+            font-size: 2rem;
+            opacity: 0.8;
+        }
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-15px);
+            }
+        }
+        .section {
+            padding: 60px 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+        .section-title p {
+            color: var(--text-light);
+            margin-top: 14px;
+        }
+        .scenic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .scenic-card {
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid #eee;
+        }
+        .scenic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .scenic-card .card-img {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+        .scenic-card .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .scenic-card:hover .card-img img {
+            transform: scale(1.06);
+        }
+        .scenic-card .card-img .tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+        }
+        .scenic-card .card-body {
+            padding: 14px 16px;
+        }
+        .scenic-card .card-body h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .scenic-card .card-body .location {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        .scenic-card .card-body .desc {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+        .province-quick {
+            background: #fff;
+        }
+        .province-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        .province-tab {
+            padding: 7px 14px;
+            border-radius: 18px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid #e0d8c8;
+            background: #fff;
+            color: var(--text-light);
+        }
+        .province-tab:hover,
+        .province-tab.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        /* 省份详情 - 图片卡片网格 */
+        .province-detail {
+            background: #fdfcf9;
+            border-radius: var(--radius);
+            padding: 20px;
+            min-height: 100px;
+            border: 1px solid #e8e0d0;
+        }
+        .province-detail h4 {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .province-scenic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .province-scenic-card {
+            background: #fff;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+        .province-scenic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .province-scenic-card .psc-img {
+            height: 140px;
+            overflow: hidden;
+        }
+        .province-scenic-card .psc-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .province-scenic-card:hover .psc-img img {
+            transform: scale(1.05);
+        }
+        .province-scenic-card .psc-info {
+            padding: 10px 12px;
+        }
+        .province-scenic-card .psc-info h5 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .province-scenic-card .psc-info p {
+            font-size: 0.75rem;
+            color: #888;
+            line-height: 1.4;
+        }
+
+        /* 模态框 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: var(--radius);
+            max-width: 650px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal-content .modal-img {
+            height: 280px;
+            overflow: hidden;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+        .modal-content .modal-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .modal-content .modal-body {
+            padding: 24px;
+        }
+        .modal-content .modal-body h3 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            color: var(--primary-dark);
+        }
+        .modal-content .modal-body .modal-location {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+        .modal-content .modal-body .modal-desc {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+        .modal-content .modal-body .modal-tips {
+            background: #fdf8f0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            border-left: 3px solid var(--gold);
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            z-index: 10;
+            transition: var(--transition);
+        }
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+        .consult-section {
+            background: linear-gradient(135deg, #f9f5eb 0%, #fdf8f0 40%, #f5f0e3 100%);
+        }
+        .consult-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+            align-items: center;
+        }
+        .consult-info h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+        .consult-info .features-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .consult-info .features-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+        .consult-info .features-list li .check {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .consult-form-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid #e8e0d0;
+        }
+        .consult-form-card h3 {
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 18px;
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 0.85rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0d8c8;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            background: #fdfcf9;
+            font-family: inherit;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(200, 150, 62, 0.1);
+            background: #fff;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-submit:hover {
+            background: #1e845a;
+            transform: translateY(-2px);
+        }
+        .float-buttons {
+            position: fixed;
+            right: 18px;
+            bottom: 90px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .float-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #fff;
+            position: relative;
+        }
+        .float-btn:hover {
+            transform: scale(1.08);
+        }
+        .float-btn.cs {
+            background: #ff6b6b;
+        }
+        .float-btn.phone-f {
+            background: var(--primary);
+        }
+        .float-btn.ai {
+            background: #6c5ce7;
+            animation: pulse-ai 2s infinite;
+        }
+        @keyframes pulse-ai {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 16px rgba(108, 92, 231, 0);
+            }
+        }
+        .float-btn .tooltip {
+            position: absolute;
+            right: 56px;
+            background: #333;
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+        .float-btn:hover .tooltip {
+            opacity: 1;
+        }
+        .chat-popup {
+            position: fixed;
+            right: 76px;
+            bottom: 110px;
+            width: 380px;
+            max-width: 90vw;
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #e8e0d0;
+            max-height: 520px;
+        }
+        .chat-popup.active {
+            display: flex;
+        }
+        .chat-header {
+            background: #6c5ce7;
+            color: #fff;
+            padding: 12px 16px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        .chat-close {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        .chat-body {
+            padding: 14px;
+            max-height: 340px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            background: #fdfcf9;
+            flex: 1;
+        }
+        .chat-body .msg {
+            margin-bottom: 10px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            max-width: 88%;
+            line-height: 1.5;
+            font-size: 0.85rem;
+        }
+        .chat-body .msg.bot {
+            background: #f0f0ff;
+            color: var(--text-dark);
+            border-bottom-left-radius: 4px;
+        }
+        .chat-body .msg.user {
+            background: #6c5ce7;
+            color: #fff;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-body .msg.bot strong {
+            color: #6c5ce7;
+        }
+        .chat-input-area {
+            display: flex;
+            padding: 10px;
+            gap: 8px;
+            border-top: 1px solid #eee;
+            background: #fff;
+        }
+        .chat-input-area input {
+            flex: 1;
+            padding: 9px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            font-size: 0.85rem;
+            outline: none;
+            font-family: inherit;
+        }
+        .chat-input-area button {
+            padding: 9px 14px;
+            border-radius: 20px;
+            background: #6c5ce7;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+        .chat-input-area button:hover {
+            background: #5a4bd1;
+        }
+        .site-footer {
+            background: #1a1a1a;
+            color: #bbb;
+            padding: 36px 0 18px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        .footer-grid h4 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        .footer-grid p,
+        .footer-grid a {
+            color: #999;
+            font-size: 0.8rem;
+            text-decoration: none;
+            line-height: 1.8;
+            display: block;
+            transition: var(--transition);
+        }
+        .footer-grid a:hover {
+            color: #e0b868;
+        }
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 16px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #777;
+        }
+        .footer-hotline {
+            color: #e0b868;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .toast {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 50px;
+            z-index: 2000;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+            font-size: 0.9rem;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .mega-menu {
+                grid-template-columns: repeat(3, 1fr);
+                width: 95vw;
+            }
+            .consult-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .search-box {
+                max-width: 200px;
+            }
+        }
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            .search-box {
+                max-width: 140px;
+                min-width: 100px;
+            }
+            .search-box input {
+                font-size: 0.8rem;
+                padding: 8px 32px 8px 10px;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: #fff;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 80px 20px 30px;
+                gap: 0;
+                transition: var(--transition);
+                box-shadow: var(--shadow-lg);
+                z-index: 1000;
+                overflow-y: auto;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-links>li {
+                width: 100%;
+                height: auto;
+            }
+            .nav-links>li>a {
+                width: 100%;
+                padding: 10px 6px;
+                border-bottom: 1px solid #eee;
+            }
+            .mega-menu {
+                position: static;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                box-shadow: none;
+                border: none;
+                width: 100%;
+                max-width: 100%;
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+                padding: 6px 0;
+                display: none;
+                background: transparent;
+            }
+            .nav-links>li.mega-open .mega-menu {
+                display: grid;
+            }
+            .hero {
+                height: 55vh;
+                min-height: 380px;
+            }
+            .hero-content h1 {
+                font-size: 1.6rem;
+            }
+            .scenic-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .province-scenic-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .chat-popup {
+                right: 10px;
+                bottom: 70px;
+                width: 320px;
+            }
+            .float-buttons {
+                right: 8px;
+                bottom: 70px;
+                gap: 8px;
+            }
+            .float-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            .modal-content .modal-img {
+                height: 200px;
+            }
+        }
+        @media (max-width: 480px) {
+            .scenic-grid {
+                grid-template-columns: 1fr;
+            }
+            .province-scenic-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 1.3rem;
+            }
+            .hero-content p {
+                font-size: 0.8rem;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+            .section {
+                padding: 36px 0;
+            }
+            .section-title h2 {
+                font-size: 1.4rem;
+            }
+            .search-box {
+                max-width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span>📍 全国风景旅游服务平台</span>
+                <span>📧 service@dameichina.com</span>
+                <span class="hotline">📞 400-888-6688</span>
+            </div>
+            <button class="btn-top-consult" onclick="scrollToConsult()">💬 免费咨询</button>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <div class="logo-icon">🏔️</div>
+                大美中国
+            </a>
+            <!-- 搜索框 -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 搜索省份或景区..." oninput="handleSearch(this.value)" onfocus="handleSearch(this.value)" onblur="setTimeout(()=>closeSearch(),200)">
+                <button class="search-icon" onclick="document.getElementById('searchInput').focus()">🔍</button>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="菜单">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active" onclick="closeMobileMenu()">🏠 主页</a></li>
+                <li><a href="#scenic" onclick="closeMobileMenu()">🏞️ 热门风景</a></li>
+                <li><a href="#province-section" onclick="closeMobileMenu()">🗺️ 省份探索</a></li>
+                <li><a href="#consult" onclick="closeMobileMenu()">📋 咨询预订</a></li>
+                <li class="mega-parent" id="megaParent">
+                    <a href="javascript:void(0)" onclick="toggleMegaMenuMobile()">📍 更多目的地 <span class="arrow">▼</span></a>
+                    <div class="mega-menu" id="megaMenu" id="megaMenuContent"></div>
+                </li>
+                <li><a href="tel:4008886688" onclick="closeMobileMenu()">📞 联系电话</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>探索<span class="gold">大美中国</span><br>发现极致风景</h1>
+            <p>覆盖全国34个省级行政区 · 数千个精选景区 · AI智能助手为您规划完美旅程</p>
+            <div class="hero-buttons">
+                <a href="#scenic" class="btn btn-primary">🏞️ 浏览风景</a>
+                <button class="btn btn-outline" onclick="openAIChat()">🤖 AI智能助手</button>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('scenic').scrollIntoView({behavior:'smooth'})">⌄</div>
+    </section>
+
+    <section class="section" id="scenic">
+        <div class="container">
+            <div class="section-title">
+                <h2>🔥 热门风景推荐</h2>
+                <p>精选全国最受欢迎的旅游目的地，点击卡片查看详情</p>
+            </div>
+            <div class="scenic-grid" id="hotScenicGrid"></div>
+        </div>
+    </section>
+
+    <section class="section province-quick" id="province-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>🗺️ 按省份探索风景</h2>
+                <p>点击省份标签，查看各地著名风景区实景照片与详细介绍</p>
+            </div>
+            <div class="province-tabs" id="provinceTabs"></div>
+            <div class="province-detail" id="provinceDetail">
+                <p style="color:#aaa;text-align:center;">👆 点击上方省份标签查看该省风景照片与介绍</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section consult-section" id="consult">
+        <div class="container">
+            <div class="consult-wrapper">
+                <div class="consult-info">
+                    <h3>💼 专业旅行顾问<br>为您量身定制行程</h3>
+                    <ul class="features-list">
+                        <li><span class="check">✓</span> 一对一专属顾问，深度了解您的需求</li>
+                        <li><span class="check">✓</span> 覆盖全国34个省级行政区景区资源</li>
+                        <li><span class="check">✓</span> AI智能助手24小时在线，秒回攻略</li>
+                        <li><span class="check">✓</span> 优惠门票预订，比现场购买更划算</li>
+                        <li><span class="check">✓</span> 精品小团 & 私人定制，灵活出行</li>
+                    </ul>
+                    <p style="margin-top:18px;font-weight:700;color:var(--primary-dark);font-size:1rem;">
+                        📞 咨询热线：<span style="color:#c8963e;font-size:1.3rem;">400-888-6688</span>
+                    </p>
+                </div>
+                <div class="consult-form-card">
+                    <h3>📋 提交咨询信息</h3>
+                    <form id="consultForm" onsubmit="handleConsultSubmit(event)">
+                        <div class="form-group"><label>您的姓名 *</label><input type="text" placeholder="请输入您的姓名" required id="consultName"></div>
+                        <div class="form-group"><label>联系电话 *</label><input type="tel" placeholder="请输入手机号码" required id="consultPhone"></div>
+                        <div class="form-group"><label>意向目的地</label><select id="consultDest"><option value="">请选择目的地（可选）</option></select></div>
+                        <div class="form-group"><label>咨询内容</label><textarea placeholder="请描述您的需求..." id="consultMsg"></textarea></div>
+                        <button type="submit" class="btn-submit">🚀 提交咨询</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><h4>🏔️ 大美中国</h4><p>专注国内风景旅游宣传与咨询服务，为您发现最美中国。</p><p>客服热线：<span class="footer-hotline">400-888-6688</span></p></div>
+                <div><h4>热门目的地</h4><a href="javascript:void(0)" onclick="showProvince('云南')">云南旅游</a><a href="javascript:void(0)" onclick="showProvince('四川')">四川旅游</a><a href="javascript:void(0)" onclick="showProvince('湖南')">湖南旅游</a><a href="javascript:void(0)" onclick="showProvince('广西')">广西旅游</a></div>
+                <div><h4>服务支持</h4><a href="#consult">在线咨询</a><a href="javascript:void(0)" onclick="openAIChat()">AI助手</a><a href="tel:4008886688">电话咨询</a></div>
+                <div><h4>联系方式</h4><p>📞 400-888-6688</p><p>📧 service@dameichina.com</p><p>🕐 客服时间：8:00-22:00</p></div>
+            </div>
+            <div class="footer-bottom"><p>© 2026 大美中国风景宣传平台 | 用心发现中国之美</p></div>
+        </div>
+    </footer>
+
+    <div class="float-buttons">
+        <button class="float-btn ai" onclick="openAIChat()" title="AI智能助手">🤖<span class="tooltip">AI智能助手</span></button>
+        <button class="float-btn cs" onclick="openAIChat()" title="在线客服">💬<span class="tooltip">在线咨询</span></button>
+        <button class="float-btn phone-f" onclick="window.location.href='tel:4008886688'" title="电话咨询">📞<span class="tooltip">400-888-6688</span></button>
+    </div>
+
+    <!-- AI聊天弹窗 -->
+    <div class="chat-popup" id="chatPopup">
+        <div class="chat-header">🤖 AI智能旅行助手<button class="chat-close" onclick="closeAIChat()">✕</button></div>
+        <div class="chat-body" id="chatBody">
+            <div class="msg bot">👋 您好！我是<strong>AI智能旅行助手</strong>~ 我可以为您：<br>🗺️ <strong>推荐旅游攻略</strong><br>🚗 <strong>规划出行路线</strong><br>🏞️ <strong>介绍景区详情</strong><br>💡 <strong>提供旅行建议</strong><br><br>请直接告诉我您想去的目的地或需求吧！例如：<br>"推荐云南5天攻略"、"从北京去张家界怎么走"</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="输入您的问题..." onkeypress="if(event.key==='Enter')sendAIMsg()">
+            <button onclick="sendAIMsg()">发送</button>
+        </div>
+    </div>
+
+    <!-- 景区详情模态框 -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal-content" id="modalContent" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ==================== 完整景区数据 ====================
+        const scenicImgBase = 'https://picsum.photos';
+        // 为每个省份的主要景区配图片ID和描述
+        const provinceData = {
+            '北京': { region: '华北', scenic: [
+                    { name: '故宫博物院', img: `${scenicImgBase}/id/1043/400/280`, desc: '世界最大的宫殿建筑群，明清两代皇家宫殿，中华文明的瑰宝。', tips: '建议游玩1天，提前预约门票，避开节假日高峰。地铁1号线天安门东站可达。' },
+                    { name: '八达岭长城', img: `${scenicImgBase}/id/1044/400/280`, desc: '万里长城精华段，雄伟壮观，世界文化遗产，"不到长城非好汉"。', tips: '建议游玩半天，可乘S2线或公交877路前往，春秋最佳。' },
+                    { name: '颐和园', img: `${scenicImgBase}/id/1045/400/280`, desc: '中国现存最大的皇家园林，湖光山色与古典建筑完美融合。', tips: '建议游玩4-5小时，地铁4号线北宫门站，可乘船游览昆明湖。' },
+                    { name: '天坛公园', img: `${scenicImgBase}/id/1046/400/280`, desc: '明清皇帝祭天场所，祈年殿为北京标志性建筑之一。', tips: '建议游玩2-3小时，地铁5号线天坛东门站。' }
+                ]},
+            '云南': { region: '西南', scenic: [
+                    { name: '丽江古城', img: `${scenicImgBase}/id/1021/400/280`, desc: '世界文化遗产，纳西族风情浓郁，小桥流水人家的浪漫古城。', tips: '建议游玩2-3天，飞机到丽江三义机场，古城内步行游览最佳。可结合玉龙雪山一日游。' },
+                    { name: '玉龙雪山', img: `${scenicImgBase}/id/1028/400/280`, desc: '北半球最南的雪山，十三座雪峰连绵不绝，宛若巨龙腾飞。', tips: '海拔较高注意高反，建议乘大索道上山，准备氧气瓶和保暖衣物。' },
+                    { name: '大理洱海', img: `${scenicImgBase}/id/1029/400/280`, desc: '高原明珠，湖水湛蓝如镜，环湖骑行是体验洱海风光的最佳方式。', tips: '建议游玩1-2天，可租电动车环湖，沿途打卡双廊古镇、喜洲古镇。' },
+                    { name: '西双版纳', img: `${scenicImgBase}/id/1030/400/280`, desc: '热带雨林风光，傣族文化浓郁，中国唯一的热带雨林自然保护区。', tips: '建议游玩3-4天，飞机到嘎洒机场，冬季最佳，可体验泼水节。' }
+                ]},
+            '四川': { region: '西南', scenic: [
+                    { name: '九寨沟', img: `${scenicImgBase}/id/1018/400/280`, desc: '人间仙境，五彩池水如梦似幻，世界自然遗产，大自然的调色盘。', tips: '建议游玩1-2天，飞机到九黄机场或成都出发，秋季（10月）色彩最美。需提前预约门票。' },
+                    { name: '峨眉山', img: `${scenicImgBase}/id/1031/400/280`, desc: '四大佛教名山之一，金顶云海日出壮观无比，猴群灵性十足。', tips: '建议游玩2天，可乘高铁到峨眉山站，山顶住宿需提前预订。' },
+                    { name: '稻城亚丁', img: `${scenicImgBase}/id/1032/400/280`, desc: '蓝色星球上最后一片净土，雪山、草甸、湖泊构成绝美画卷。', tips: '建议游玩2-3天，从成都自驾或飞稻城机场，海拔高需注意高原反应。' }
+                ]},
+            '湖南': { region: '华中', scenic: [
+                    { name: '张家界', img: `${scenicImgBase}/id/1015/400/280`, desc: '奇峰三千，秀水八百，世界自然遗产，《阿凡达》悬浮山取景地。', tips: '建议游玩2-3天，飞机到张家界荷花机场，天门山需提前预约。玻璃栈道惊险刺激。' },
+                    { name: '凤凰古城', img: `${scenicImgBase}/id/1033/400/280`, desc: '沈从文笔下的边城，沱江穿城而过，吊脚楼临水而建，夜景迷人。', tips: '建议游玩1-2天，从张家界或长沙乘车前往，古城内住宿体验更佳。' }
+                ]},
+            '广西': { region: '华南', scenic: [
+                    { name: '桂林漓江', img: `${scenicImgBase}/id/1019/400/280`, desc: '桂林山水甲天下，漓江百里画廊，乘竹筏漂流如在画中游。', tips: '建议游玩2-3天，飞机或高铁到桂林，漓江精华段从杨堤到兴坪。' },
+                    { name: '德天瀑布', img: `${scenicImgBase}/id/1034/400/280`, desc: '亚洲第一大跨国瀑布，气势磅礴，与越南板约瀑布相连。', tips: '建议游玩1天，从南宁乘车约3小时，夏季水量最大最为壮观。' }
+                ]},
+            '安徽': { region: '华东', scenic: [
+                    { name: '黄山', img: `${scenicImgBase}/id/1020/400/280`, desc: '五岳归来不看山，黄山归来不看岳。奇松、怪石、云海、温泉四绝。', tips: '建议游玩2天，高铁到黄山北站，山上住宿需提前预订，冬季雪景绝美。' },
+                    { name: '宏村', img: `${scenicImgBase}/id/1035/400/280`, desc: '中国画里的乡村，徽派建筑典范，月沼倒影如诗如画。', tips: '建议游玩半天到1天，距黄山景区约1小时车程，可结合黄山行程。' }
+                ]},
+            '西藏': { region: '西南', scenic: [
+                    { name: '布达拉宫', img: `${scenicImgBase}/id/1022/400/280`, desc: '世界屋脊上的圣殿，藏传佛教圣地，红白相间的宫殿群庄严神圣。', tips: '建议游玩半天，需提前预约门票，拉萨市内可步行或打车前往。注意高原反应。' },
+                    { name: '纳木错', img: `${scenicImgBase}/id/1036/400/280`, desc: '西藏三大圣湖之一，湖水湛蓝如天，雪山环绕，心灵洗涤之地。', tips: '建议游玩1天，从拉萨包车前往约4小时，海拔4700米注意高反。' }
+                ]},
+            '浙江': { region: '华东', scenic: [
+                    { name: '西湖', img: `${scenicImgBase}/id/1037/400/280`, desc: '杭州之魂，淡妆浓抹总相宜，十景各具韵味，四季皆美。', tips: '建议游玩1-2天，杭州市内交通便利，可骑行环湖，春季苏堤春晓最美。' },
+                    { name: '千岛湖', img: `${scenicImgBase}/id/1038/400/280`, desc: '1078个岛屿星罗棋布，湖水清澈纯净，休闲度假胜地。', tips: '建议游玩2天，从杭州乘车约2小时，可乘船游湖品尝有机鱼头。' }
+                ]},
+            '陕西': { region: '西北', scenic: [
+                    { name: '兵马俑', img: `${scenicImgBase}/id/1039/400/280`, desc: '世界第八大奇迹，秦始皇陵陪葬坑，气势恢宏震撼人心。', tips: '建议游玩半天，从西安乘公交或旅游专线前往，建议请导游讲解。' },
+                    { name: '华山', img: `${scenicImgBase}/id/1040/400/280`, desc: '奇险天下第一山，长空栈道惊险刺激，五峰各具特色。', tips: '建议游玩1-2天，高铁到华山北站，夜爬华山可看日出，需准备手套。' }
+                ]},
+            '新疆': { region: '西北', scenic: [
+                    { name: '天山天池', img: `${scenicImgBase}/id/1041/400/280`, desc: '瑶池仙境，雪山倒映湖中，云杉环抱，传说中西王母的居所。', tips: '建议游玩1天，从乌鲁木齐乘车约2小时，夏季避暑秋季赏叶最佳。' },
+                    { name: '喀纳斯湖', img: `${scenicImgBase}/id/1042/400/280`, desc: '中国最美湖泊之一，湖水随季节变色，神秘的湖怪传说引人入胜。', tips: '建议游玩2-3天，飞机到喀纳斯机场或从乌鲁木齐自驾，秋季（9-10月）色彩斑斓。' }
+                ]}
+        };
+
+        // 为没有详细数据的省份生成基本数据
+        const allProvinceNames = [
+            '北京', '天津', '河北', '山西', '内蒙古', '辽宁', '吉林', '黑龙江', '上海', '江苏', '浙江', '安徽', '福建', '江西', '山东', '河南', '湖北', '湖南', '广东', '广西', '海南', '重庆', '四川', '贵州', '云南', '西藏', '陕西', '甘肃', '青海', '宁夏', '新疆', '香港', '澳门', '台湾'
+        ];
+        const defaultScenicData = {
+            '天津': [{ name: '盘山风景区', img: `${scenicImgBase}/id/1060/400/280`, desc: '京东第一山，乾隆曾32次游览，自然风光秀丽。', tips: '建议游玩1天，从天津市区乘车约1.5小时。' }],
+            '河北': [{ name: '承德避暑山庄', img: `${scenicImgBase}/id/1061/400/280`, desc: '世界最大的皇家园林，清代皇帝避暑胜地。', tips: '建议游玩1天，高铁到承德南站。' }],
+            '山西': [{ name: '平遥古城', img: `${scenicImgBase}/id/1062/400/280`, desc: '保存最完整的明清古城，世界文化遗产。', tips: '建议游玩1-2天，高铁到平遥古城站。' }],
+            '内蒙古': [{ name: '呼伦贝尔草原', img: `${scenicImgBase}/id/1063/400/280`, desc: '世界四大草原之一，一望无际的绿色海洋。', tips: '建议游玩3-4天，飞机到海拉尔，夏季最佳。' }],
+            '辽宁': [{ name: '大连老虎滩', img: `${scenicImgBase}/id/1064/400/280`, desc: '海滨风光与海洋公园结合，亲子游好去处。', tips: '建议游玩1天，大连市内交通便利。' }],
+            '吉林': [{ name: '长白山天池', img: `${scenicImgBase}/id/1065/400/280`, desc: '中国最深的湖泊，火山口湖，神秘莫测。', tips: '建议游玩1-2天，飞机到长白山机场。' }],
+            '黑龙江': [{ name: '镜泊湖', img: `${scenicImgBase}/id/1066/400/280`, desc: '中国最大的火山堰塞湖，吊水楼瀑布壮观。', tips: '建议游玩1天，从牡丹江乘车前往。' }],
+            '上海': [{ name: '外滩', img: `${scenicImgBase}/id/1067/400/280`, desc: '万国建筑博览群，黄浦江畔的城市名片。', tips: '建议傍晚前往，夜景最佳，地铁南京东路站。' }],
+            '江苏': [{ name: '苏州园林', img: `${scenicImgBase}/id/1068/400/280`, desc: '中国园林艺术的巅峰，拙政园、留园为代表。', tips: '建议游玩1-2天，高铁到苏州站。' }],
+            '福建': [{ name: '武夷山', img: `${scenicImgBase}/id/1069/400/280`, desc: '世界文化与自然双遗产，九曲溪竹筏漂流。', tips: '建议游玩2天，高铁到武夷山北站。' }],
+            '江西': [{ name: '庐山', img: `${scenicImgBase}/id/1070/400/280`, desc: '匡庐奇秀甲天下，避暑胜地，瀑布云海壮观。', tips: '建议游玩2天，高铁到九江站后上山。' }],
+            '山东': [{ name: '泰山', img: `${scenicImgBase}/id/1071/400/280`, desc: '五岳之首，帝王封禅之地，日出壮观无比。', tips: '建议游玩1-2天，高铁到泰安站，可夜爬看日出。' }],
+            '河南': [{ name: '少林寺', img: `${scenicImgBase}/id/1072/400/280`, desc: '禅宗祖庭，武术圣地，千年古刹。', tips: '建议游玩半天，从郑州或洛阳乘车前往。' }],
+            '湖北': [{ name: '武当山', img: `${scenicImgBase}/id/1073/400/280`, desc: '道教圣地，太极拳发源地，古建筑群壮观。', tips: '建议游玩2天，高铁到武当山西站。' }],
+            '广东': [{ name: '丹霞山', img: `${scenicImgBase}/id/1074/400/280`, desc: '世界丹霞地貌命名地，红色砂岩奇观。', tips: '建议游玩1天，高铁到韶关站。' }],
+            '海南': [{ name: '三亚亚龙湾', img: `${scenicImgBase}/id/1075/400/280`, desc: '天下第一湾，碧海银沙，热带度假天堂。', tips: '建议游玩2-3天，飞机到三亚凤凰机场。' }],
+            '重庆': [{ name: '洪崖洞', img: `${scenicImgBase}/id/1076/400/280`, desc: '现实版千与千寻，悬崖上的吊脚楼群。', tips: '建议傍晚前往，夜景绝美，轨道交通可达。' }],
+            '贵州': [{ name: '黄果树瀑布', img: `${scenicImgBase}/id/1077/400/280`, desc: '亚洲最大瀑布群，水帘洞体验独特。', tips: '建议游玩1天，从贵阳乘车约2小时。' }],
+            '甘肃': [{ name: '莫高窟', img: `${scenicImgBase}/id/1078/400/280`, desc: '世界佛教艺术宝库，千年壁画精美绝伦。', tips: '建议游玩半天，需提前预约，飞机到敦煌。' }],
+            '青海': [{ name: '青海湖', img: `${scenicImgBase}/id/1079/400/280`, desc: '中国最大内陆咸水湖，油菜花海与碧湖交相辉映。', tips: '建议游玩1-2天，从西宁乘车约2小时，7-8月油菜花最美。' }],
+            '宁夏': [{ name: '沙坡头', img: `${scenicImgBase}/id/1080/400/280`, desc: '沙漠与黄河交汇的奇观，滑沙骑骆驼体验独特。', tips: '建议游玩1天，从中卫乘车前往。' }],
+            '香港': [{ name: '维多利亚港', img: `${scenicImgBase}/id/1081/400/280`, desc: '世界三大夜景之一，璀璨天际线令人陶醉。', tips: '建议傍晚前往，可乘天星小轮游览。' }],
+            '澳门': [{ name: '大三巴牌坊', img: `${scenicImgBase}/id/1082/400/280`, desc: '澳门标志性建筑，巴洛克风格教堂遗址。', tips: '建议游玩半天，步行可达澳门历史城区。' }],
+            '台湾': [{ name: '日月潭', img: `${scenicImgBase}/id/1083/400/280`, desc: '台湾最大天然湖泊，湖光山色如诗如画。', tips: '建议游玩1天，从台中乘车前往。' }]
+        };
+
+        // 合并数据
+        Object.keys(defaultScenicData).forEach(prov => {
+            if (!provinceData[prov]) {
+                provinceData[prov] = { region: '其他', scenic: defaultScenicData[prov] };
+            }
+        });
+        // 为没有详细数据的省份添加默认景区
+        allProvinceNames.forEach(prov => {
+            if (!provinceData[prov]) {
+                provinceData[prov] = {
+                    region: '其他',
+                    scenic: [{ name: prov + '风景区', img: `${scenicImgBase}/id/1084/400/280`, desc: prov +
+                            '著名旅游风景区，风景秀丽，值得一游。', tips: '建议提前规划行程，查询当地天气。' }]
+                };
+            }
+        });
+        // 补充region信息
+        const regionMap = {
+            '北京': '华北',
+            '天津': '华北',
+            '河北': '华北',
+            '山西': '华北',
+            '内蒙古': '华北',
+            '辽宁': '东北',
+            '吉林': '东北',
+            '黑龙江': '东北',
+            '上海': '华东',
+            '江苏': '华东',
+            '浙江': '华东',
+            '安徽': '华东',
+            '福建': '华东',
+            '江西': '华东',
+            '山东': '华东',
+            '河南': '华中',
+            '湖北': '华中',
+            '湖南': '华中',
+            '广东': '华南',
+            '广西': '华南',
+            '海南': '华南',
+            '重庆': '西南',
+            '四川': '西南',
+            '贵州': '西南',
+            '云南': '西南',
+            '西藏': '西南',
+            '陕西': '西北',
+            '甘肃': '西北',
+            '青海': '西北',
+            '宁夏': '西北',
+            '新疆': '西北',
+            '香港': '港澳台',
+            '澳门': '港澳台',
+            '台湾': '港澳台'
+        };
+        Object.keys(regionMap).forEach(prov => {
+            if (provinceData[prov]) provinceData[prov].region = regionMap[prov];
+        });
+
+        const allProvinces = Object.keys(provinceData).sort((a, b) => {
+            const order = ['华北', '东北', '华东', '华中', '华南', '西南', '西北', '港澳台'];
+            return order.indexOf(provinceData[a].region) - order.indexOf(provinceData[b].region);
+        });
+
+        // 热门风景（用于首页卡片）
+        const hotScenics = [
+            { name: '张家界国家森林公园', province: '湖南', img: `${scenicImgBase}/id/1015/400/280`, tag: '5A景区',
+                desc: '奇峰三千，秀水八百，世界自然遗产。' },
+            { name: '九寨沟国家级自然保护区', province: '四川', img: `${scenicImgBase}/id/1018/400/280`, tag: '5A景区',
+                desc: '人间仙境，五彩池水，大自然的调色盘。' },
+            { name: '桂林漓江风景区', province: '广西', img: `${scenicImgBase}/id/1019/400/280`, tag: '5A景区',
+                desc: '桂林山水甲天下，漓江风光如诗如画。' },
+            { name: '黄山风景区', province: '安徽', img: `${scenicImgBase}/id/1020/400/280`, tag: '世界遗产',
+            desc: '五岳归来不看山，黄山归来不看岳。' },
+            { name: '丽江古城', province: '云南', img: `${scenicImgBase}/id/1021/400/280`, tag: '世界遗产',
+            desc: '世界文化遗产，纳西族风情浪漫之都。' },
+            { name: '布达拉宫', province: '西藏', img: `${scenicImgBase}/id/1022/400/280`, tag: '世界遗产',
+                desc: '世界屋脊上的圣殿，藏传佛教圣地。' }
+        ];
+
+        // 初始化热门风景
+        function initHotScenic() {
+            const grid = document.getElementById('hotScenicGrid');
+            grid.innerHTML = hotScenics.map(s => `
+            <div class="scenic-card" onclick="openScenicModal('${s.name}','${s.province}')">
+              <div class="card-img"><img src="${s.img}" alt="${s.name}" loading="lazy"><span class="tag">${s.tag}</span></div>
+              <div class="card-body"><h3>${s.name}</h3><span class="location">📍 ${s.province}</span><p class="desc">${s.desc}</p></div>
+            </div>`).join('');
+        }
+        initHotScenic();
+
+        // 初始化省份标签
+        function initProvinceTabs() {
+            document.getElementById('provinceTabs').innerHTML = allProvinces.map(p =>
+                `<button class="province-tab" onclick="showProvince('${p}')" data-province="${p}">${p}</button>`).join('');
+        }
+        initProvinceTabs();
+
+        // 初始化咨询表单目的地选项
+        function initConsultDest() {
+            const sel = document.getElementById('consultDest');
+            const regions = { '华北': [], '东北': [], '华东': [], '华中': [], '华南': [], '西南': [], '西北': [], '港澳台': [] };
+            allProvinces.forEach(p => {
+                const r = provinceData[p].region;
+                if (regions[r]) regions[r].push(p);
+            });
+            Object.entries(regions).forEach(([reg, provs]) => {
+                if (provs.length > 0) {
+                    const og = document.createElement('optgroup');
+                    og.label = reg;
+                    provs.forEach(p => { const o = document.createElement('option');
+                        o.value = p;
+                        o.textContent = p;
+                        og.appendChild(o); });
+                    sel.appendChild(og);
+                }
+            });
+        }
+        initConsultDest();
+
+        // 初始化Mega菜单
+        function initMegaMenu() {
+            const regions = { '华北': [], '东北': [], '华东': [], '华中': [], '华南': [], '西南': [], '西北': [], '港澳台': [] };
+            const icons = { '华北': '🏯', '东北': '❄️', '华东': '🌊', '华中': '🏛️', '华南': '🌴', '西南': '🐼', '西北': '🐫', '港澳台': '🏙️' };
+            allProvinces.forEach(p => {
+                const r = provinceData[p].region;
+                if (regions[r]) regions[r].push(p);
+            });
+            let html = '';
+            Object.entries(regions).forEach(([reg, provs]) => {
+                if (provs.length > 0) {
+                    html +=
+                        `<div class="region-group"><h4>${icons[reg]||''} ${reg}</h4><ul>${provs.map(p=>`<li><a href="javascript:void(0)" onclick="showProvince('${p}')">${p}</a></li>`).join('')}</ul></div>`;
+                }
+            });
+            document.getElementById('megaMenu').innerHTML = html;
+        }
+        initMegaMenu();
+
+        // 展示省份详情
+        function showProvince(provinceName) {
+            const data = provinceData[provinceName];
+            const detailDiv = document.getElementById('provinceDetail');
+            if (!data) return;
+            const scenicCards = data.scenic.map((s, i) => `
+            <div class="province-scenic-card" onclick="openScenicModal('${s.name.replace(/'/g,"\\'")}','${provinceName.replace(/'/g,"\\'")}')">
+              <div class="psc-img"><img src="${s.img}" alt="${s.name}" loading="lazy"></div>
+              <div class="psc-info"><h5>🏞️ ${s.name}</h5><p>${s.desc.substring(0,40)}...</p></div>
+            </div>`).join('');
+            detailDiv.innerHTML = `
+            <h4>📍 ${provinceName} · ${data.region}地区</h4>
+            <div class="province-scenic-grid">${scenicCards}</div>
+            <p style="text-align:center;margin-top:12px;color:#888;font-size:0.8rem;">💡 点击风景卡片查看详细介绍与旅行攻略</p>`;
+            document.querySelectorAll('.province-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.province === provinceName);
+            });
+            document.getElementById('province-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            closeMobileMenu();
+            if (window.innerWidth <= 768) {
+                document.getElementById('megaMenu').style.display = 'none';
+                document.getElementById('megaParent').classList.remove('mega-open');
+            }
+        }
+
+        // 打开景区模态框
+        function openScenicModal(scenicName, provinceName) {
+            const data = provinceData[provinceName];
+            if (!data) return;
+            const scenic = data.scenic.find(s => s.name === scenicName) || data.scenic[0];
+            if (!scenic) return;
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+            <button class="modal-close" onclick="closeModalDirect()">✕</button>
+            <div class="modal-img"><img src="${scenic.img.replace('400/280','800/500')}" alt="${scenic.name}" loading="lazy"></div>
+            <div class="modal-body">
+              <h3>🏞️ ${scenic.name}</h3>
+              <p class="modal-location">📍 ${provinceName} · ${data.region}地区</p>
+              <p class="modal-desc">${scenic.desc}</p>
+              <div class="modal-tips"><strong>💡 旅行攻略：</strong>${scenic.tips||'建议提前规划行程，查询当地天气和交通信息。'}</div>
+              <p style="margin-top:12px;font-size:0.8rem;color:#999;">📞 如需详细路线规划或门票预订，请咨询AI助手或拨打 <strong>400-888-6688</strong></p>
+            </div>`;
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(e) {
+            if (e.target === document.getElementById('modalOverlay')) {
+                document.getElementById('modalOverlay').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeModalDirect() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // 搜索功能
+        function handleSearch(query) {
+            const resultsDiv = document.getElementById('searchResults');
+            if (!query.trim()) { resultsDiv.classList.remove('active');
+                resultsDiv.innerHTML = ''; return; }
+            const q = query.trim().toLowerCase();
+            const matches = [];
+            // 搜索省份
+            allProvinces.forEach(p => {
+                if (p.toLowerCase().includes(q)) matches.push({ type: '省份', name: p, action: () => showProvince(
+                        p) });
+                const data = provinceData[p];
+                if (data && data.scenic) {
+                    data.scenic.forEach(s => {
+                        if (s.name.toLowerCase().includes(q) && !matches.find(m => m.name === s.name &&
+                            m.type === '景区')) {
+                            matches.push({ type: '景区', name: s.name, province: p, action: () =>
+                                    openScenicModal(s.name, p) });
+                        }
+                    });
+                }
+            });
+            if (matches.length === 0) {
+                resultsDiv.innerHTML = '<div class="no-result">未找到匹配结果，请尝试其他关键词</div>';
+            } else {
+                resultsDiv.innerHTML = matches.slice(0, 12).map(m => `
+              <div class="result-item" onmousedown="event.preventDefault();" onclick="(${m.action.toString()})();closeSearch();">
+                <span class="result-type">${m.type}</span>
+                <span>${m.name}${m.province?' <small style="color:#999">- '+m.province+'</small>':''}</span>
+              </div>`).join('');
+            }
+            resultsDiv.classList.add('active');
+        }
+
+        function closeSearch() {
+            document.getElementById('searchResults').classList.remove('active');
+        }
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.search-box')) closeSearch();
+        });
+
+        // AI助手
+        function openAIChat() {
+            document.getElementById('chatPopup').classList.add('active');
+            document.getElementById('chatInput').focus();
+        }
+
+        function closeAIChat() {
+            document.getElementById('chatPopup').classList.remove('active');
+        }
+
+        function sendAIMsg() {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            const chatBody = document.getElementById('chatBody');
+            chatBody.innerHTML += `<div class="msg user">${escapeHtml(msg)}</div>`;
+            input.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+            setTimeout(() => {
+                const reply = generateAIReply(msg);
+                chatBody.innerHTML += `<div class="msg bot">${reply}</div>`;
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 600);
+        }
+
+        function generateAIReply(msg) {
+            const lower = msg.toLowerCase();
+            // 检测省份
+            let foundProvince = null;
+            for (const p of allProvinces) {
+                if (msg.includes(p)) { foundProvince = p; break; }
+            }
+            // 检测景区
+            let foundScenic = null;
+            let foundScenicProv = null;
+            for (const [prov, data] of Object.entries(provinceData)) {
+                for (const s of data.scenic) {
+                    if (msg.includes(s.name) || msg.includes(s.name.substring(0, 3))) {
+                        foundScenic = s;
+                        foundScenicProv = prov;
+                        break;
+                    }
+                }
+                if (foundScenic) break;
+            }
+
+            // 攻略关键词
+            if (lower.includes('攻略') || lower.includes('怎么玩') || lower.includes('行程') || lower.includes('几天') || lower
+                .includes('推荐') || lower.includes('计划')) {
+                if (foundScenic && foundScenicProv) {
+                    return `🗺️ <strong>${foundScenic.name}旅游攻略</strong><br><br>📝 <strong>景区简介：</strong>${foundScenic.desc}<br><br>💡 <strong>旅行建议：</strong>${foundScenic.tips||'建议提前规划行程。'}<br><br>📍 <strong>所属省份：</strong>${foundScenicProv}<br>🏷️ <strong>地区：</strong>${provinceData[foundScenicProv].region}<br><br>📞 如需更详细的个性化攻略，请拨打 <strong>400-888-6688</strong> 或提交咨询表单~`;
+                }
+                if (foundProvince && provinceData[foundProvince]) {
+                    const d = provinceData[foundProvince];
+                    const scenicList = d.scenic.map(s => s.name).join('、');
+                    return `🗺️ <strong>${foundProvince}旅游攻略</strong><br><br>🏞️ <strong>推荐景区：</strong>${scenicList}<br>📍 <strong>地区：</strong>${d.region}<br>📝 点击省份标签可查看各景区实景照片和详细介绍。<br><br>💡 <strong>建议行程：</strong>${foundProvince}建议游玩${d.scenic.length>=3?'3-5':'2-3'}天，可根据您的兴趣选择重点景区深度游览。<br><br>📞 如需定制行程，请拨打 <strong>400-888-6688</strong>~`;
+                }
+                return `🗺️ <strong>旅游攻略助手</strong><br><br>请告诉我您想了解的具体<strong>省份</strong>或<strong>景区</strong>名称，我可以为您提供详细的攻略信息！<br><br>例如：<br>• "云南旅游攻略"<br>• "张家界怎么玩"<br>• "推荐四川5天行程"`;
+            }
+            // 路线关键词
+            if (lower.includes('路线') || lower.includes('怎么去') || lower.includes('交通') || lower.includes('从') || lower.includes(
+                    '到') || lower.includes('怎么走')) {
+                if (foundScenic && foundScenicProv) {
+                    return `🚗 <strong>前往${foundScenic.name}的路线建议</strong><br><br>📍 <strong>目的地：</strong>${foundScenicProv} · ${foundScenic.name}<br><br>💡 <strong>交通建议：</strong>${foundScenic.tips||'建议使用导航软件查询最新路线。'}<br><br>📞 如需详细的交通规划和接送服务，请拨打 <strong>400-888-6688</strong>~`;
+                }
+                if (foundProvince) {
+                    return `🚗 <strong>前往${foundProvince}的交通方式</strong><br><br>📍 ${foundProvince}位于${provinceData[foundProvince].region}地区。<br>✈️ 主要城市有飞机/高铁可达，省内景区之间可乘坐长途汽车或包车。<br><br>💡 建议您告诉我具体想去的<strong>景区名称</strong>，我可以提供更精准的路线建议~`;
+                }
+                // 尝试解析"从A到B"
+                const fromToMatch = msg.match(/从(.{1,6})到(.{1,10})/);
+                if (fromToMatch) {
+                    const from = fromToMatch[1];
+                    const to = fromToMatch[2];
+                    return `🚗 <strong>从${from}到${to}的路线</strong><br><br>💡 建议使用高德地图或百度地图查询实时路线。一般来说：<br>• 高铁/动车是最快捷的方式<br>• 自驾请注意沿途路况<br>• 长途可考虑飞机<br><br>📞 如需协助预订车票或规划详细路线，请拨打 <strong>400-888-6688</strong>~`;
+                }
+                return `🚗 <strong>路线规划助手</strong><br><br>请告诉我您的<strong>出发地</strong>和<strong>目的地</strong>，格式如：<br>"从北京到张家界怎么走"<br><br>我会为您提供交通建议~`;
+            }
+            // 问候
+            if (lower.includes('你好') || lower.includes('您好') || lower.includes('hi') || lower.includes('嗨')) {
+                return `👋 您好！我是<strong>AI智能旅行助手</strong>~<br><br>我可以为您：<br>🗺️ 提供<strong>旅游攻略</strong><br>🚗 规划<strong>出行路线</strong><br>🏞️ 介绍<strong>景区详情</strong><br>💡 回答<strong>旅行问题</strong><br><br>请直接告诉我您的需求吧！`;
+            }
+            // 默认回复
+            if (foundScenic && foundScenicProv) {
+                return `🏞️ <strong>${foundScenic.name}</strong><br>📍 ${foundScenicProv} · ${provinceData[foundScenicProv].region}地区<br><br>📝 ${foundScenic.desc}<br><br>💡 ${foundScenic.tips||'建议提前规划行程。'}<br><br>您可以问我：<br>• "${foundScenic.name}攻略"<br>• "怎么去${foundScenic.name}"`;
+            }
+            if (foundProvince) {
+                const d = provinceData[foundProvince];
+                return `📍 <strong>${foundProvince}</strong> · ${d.region}地区<br><br>🏞️ 主要景区：${d.scenic.map(s=>s.name).join('、')}<br><br>💡 点击省份标签可查看各景区<strong>实景照片</strong>和<strong>详细介绍</strong>。您也可以问我具体的攻略或路线问题~`;
+            }
+            return `🤔 我没有完全理解您的问题。您可以尝试：<br><br>• 输入<strong>省份名称</strong>（如"云南"）查看景区<br>• 输入<strong>景区名称</strong>（如"九寨沟"）了解详情<br>• 问<strong>攻略</strong>（如"张家界攻略"）<br>• 问<strong>路线</strong>（如"从北京到黄山"）<br><br>📞 也可直接拨打 <strong>400-888-6688</strong> 咨询~`;
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // 移动端菜单
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        function closeMobileMenu() {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+            if (window.innerWidth <= 768) {
+                document.getElementById('megaMenu').style.display = 'none';
+                document.getElementById('megaParent').classList.remove('mega-open');
+            }
+        }
+
+        function toggleMegaMenuMobile() {
+            if (window.innerWidth <= 768) {
+                const mp = document.getElementById('megaParent');
+                const mm = document.getElementById('megaMenu');
+                if (mp.classList.contains('mega-open')) { mp.classList.remove('mega-open');
+                    mm.style.display = 'none'; } else { mp.classList.add('mega-open');
+                    mm.style.display = 'grid'; }
+            }
+        }
+        document.addEventListener('click', function(e) {
+            if (window.innerWidth <= 768 && !navLinks.contains(e.target) && !hamburger.contains(e.target) && navLinks
+                .classList.contains('active')) closeMobileMenu();
+        });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                document.getElementById('megaMenu').style.display = '';
+                document.getElementById('megaParent').classList.remove('mega-open');
+                navLinks.classList.remove('active');
+            }
+        });
+
+        function handleConsultSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('consultName').value.trim();
+            const phone = document.getElementById('consultPhone').value.trim();
+            if (!name || !phone) { showToast('请填写姓名和联系电话'); return; }
+            if (!/^1\d{10}$/.test(phone)) { showToast('请输入有效的手机号码'); return; }
+            showToast('✅ 咨询已提交！顾问将在30分钟内联系您~');
+            document.getElementById('consultForm').reset();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToConsult() {
+            document.getElementById('consult').scrollIntoView({ behavior: 'smooth' });
+            closeMobileMenu();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            showProvince('云南');
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href && href !== '#' && href.startsWith('#')) {
+                        const target = document.querySelector(href);
+                        if (target) { e.preventDefault();
+                            target.scrollIntoView({ behavior: 'smooth' });
+                            closeMobileMenu(); }
+                    }
+                });
+            });
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') { closeAIChat();
+                closeModalDirect();
+                closeMobileMenu(); }
+        });
+    </script>
+</body>
+</html>
